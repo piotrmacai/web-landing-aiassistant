@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-g" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AInsider - Custom AI Assistants for Business</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+      // This script runs before the page is rendered to prevent a flash of the wrong theme.
+      (function() {
+        if (
+          localStorage.getItem('theme') === 'dark' ||
+          (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+        ) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              'brand-dark': '#111827',
+              'brand-dark-secondary': '#1F2937',
+              'brand-light': '#F9FAFB',
+              'brand-light-secondary': '#F3F4F6',
+              'brand-blue': '#4338CA',
+              'brand-blue-light': '#6366F1',
+              'brand-text-dark': '#E5E7EB',
+              'brand-text-light': '#374151',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+          /* background-color is handled by Tailwind classes in the App component to support theme switching */
+          font-family: 'Inter', sans-serif;
+      }
+      .dotted-bg {
+          background-image: radial-gradient(#D1D5DB 1px, transparent 1px);
+          background-size: 20px 20px;
+      }
+      .dark .dotted-bg {
+          background-image: radial-gradient(#374151 1px, transparent 1px);
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/"
+  }
+}
+</script>
+</head>
+<body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
